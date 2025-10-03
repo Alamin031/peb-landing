@@ -13,6 +13,10 @@ export default function Pricing({ currency: externalCurrency }: { currency?: str
   const [currency, setCurrency] = useState<string>(externalCurrency || 'USD');
 
   useEffect(() => { if (externalCurrency) setCurrency(externalCurrency); }, [externalCurrency]);
+  useEffect(() => {
+    const stored = typeof window !== 'undefined' ? localStorage.getItem('currency') : null;
+    if (!externalCurrency && stored) setCurrency(stored);
+  }, [externalCurrency]);
 
   useEffect(() => {
     const onChange = (e: Event) => {
