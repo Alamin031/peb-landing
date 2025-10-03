@@ -10,10 +10,15 @@ const currencies = [
 
 export function Header({ onCurrencyChange }: { onCurrencyChange?: (c: string) => void }) {
   const [open, setOpen] = useState(false);
-  const [currency, setCurrency] = useState<string>(() => typeof window !== "undefined" ? (localStorage.getItem("currency") || "USD") : "USD");
+  const [currency, setCurrency] = useState<string>("USD");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    if (!mounted) return;
+    const stored = localStorage.getItem("currency");
+    if (stored && stored !== currency) setCurrency(stored);
+  }, [mounted]);
 
   useEffect(() => {
     if (!mounted) return;
