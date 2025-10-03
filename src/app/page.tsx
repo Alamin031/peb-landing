@@ -10,7 +10,7 @@ import ContactForm from "@/components/ContactForm";
 import BlogTips from "@/components/BlogTips";
 import ScrollReveal from "./(components)/ui/ScrollReveal";
 
-const Testimonials = dynamic(() => import("@/components/Testimonials"), { ssr: false, loading: () => <div className="mx-auto max-w-7xl px-4 md:px-6 py-16">Loading reviews…</div> });
+const Testimonials = dynamic(() => import("@/components/Testimonials"), { loading: () => <div className="mx-auto max-w-7xl px-4 md:px-6 py-16">Loading reviews…</div> });
 
 export default function Home() {
   return (
