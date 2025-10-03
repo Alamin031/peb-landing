@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { } from "react";
 
 const languages = [
   { code: "en", label: "English" },
@@ -10,8 +10,10 @@ const languages = [
   { code: "hi", label: "हिन्दी" },
 ];
 
+import { useLanguage } from "@/context/LanguageContext";
+
 export default function Footer() {
-  const { lang, setLang } = require("@/context/LanguageContext");
+  const { lang, setLang } = useLanguage();
 
   return (
     <footer className="border-t border-black/5 dark:border-white/10 mt-20">
