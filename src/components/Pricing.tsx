@@ -54,7 +54,7 @@ export default function Pricing({ currency: externalCurrency }: { currency?: str
           <div key={p.id} className={`rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-background/60 relative ${p.popular ? 'ring-2 ring-violet-500' : ''}`}>
             {p.popular && <span className="absolute -top-3 right-4 text-xs bg-violet-600 text-white px-2 py-1 rounded-full shadow">Most Popular</span>}
             <h3 className="font-semibold mb-2">{p.name}</h3>
-            <div className="text-4xl font-extrabold">{symbol}{p.calc}<span className="text-base font-medium opacity-70">/{p.id==='p1'?'mo':p.id==='p2'?'3mo':'yr'}</span></div>
+            <div className="text-4xl font-extrabold" suppressHydrationWarning>{symbol}{p.calc}<span className="text-base font-medium opacity-70">/{p.id==='p1'?'mo':p.id==='p2'?'3mo':'yr'}</span></div>
             <ul className="mt-4 grid gap-2 text-sm">
               {p.features.map(f => (
                 <li key={f} className="flex items-center gap-2"><svg className="h-4 w-4 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>{f}</li>
