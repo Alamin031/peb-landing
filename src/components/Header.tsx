@@ -52,6 +52,7 @@ export function Header({ onCurrencyChange }: { onCurrencyChange?: (c: string) =>
             <Link href="#how" className="hover:opacity-80 transition-opacity">How it works</Link>
             <Link href="#pricing" className="hover:opacity-80 transition-opacity">Pricing</Link>
             <Link href="#reviews" className="hover:opacity-80 transition-opacity">Reviews</Link>
+            <Link href="#compare" className="hover:opacity-80 transition-opacity">Compare</Link>
             <Link href="#faq" className="hover:opacity-80 transition-opacity">FAQ</Link>
           </nav>
           <div className="flex items-center gap-2">
@@ -82,6 +83,7 @@ export function Header({ onCurrencyChange }: { onCurrencyChange?: (c: string) =>
               <Link href="#how" className="py-2">How it works</Link>
               <Link href="#pricing" className="py-2">Pricing</Link>
               <Link href="#reviews" className="py-2">Reviews</Link>
+              <Link href="#compare" className="py-2">Compare</Link>
               <Link href="#faq" className="py-2">FAQ</Link>
             </div>
           </div>
