@@ -1,17 +1,20 @@
 "use client";
 import Image from "next/image";
 
+import { useI18n } from "@/lib/i18n";
+
 export default function Hero() {
+  const { t } = useI18n();
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(1500px_800px_at_50%_-200px,#818cf8_0%,transparent_60%)] opacity-30 dark:opacity-40" />
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-16 md:py-24 grid gap-10 md:grid-cols-2 items-center">
         <div className="space-y-6">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">Unlock Perplexity Premium – Exclusive Coupon Codes!</h1>
-          <p className="text-lg opacity-80">Instant delivery, worldwide access, limited-time offers.</p>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">{t("hero_title")}</h1>
+          <p className="text-lg opacity-80">{t("hero_sub")}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#pricing" className="inline-flex items-center justify-center rounded-full bg-foreground text-background px-6 h-11 font-semibold shadow-sm hover:opacity-90 transition">Buy Now</a>
-            <a href="#how" className="inline-flex items-center justify-center rounded-full border border-black/10 dark:border-white/10 px-6 h-11 font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition">Learn More</a>
+            <a href="#pricing" className="inline-flex items-center justify-center rounded-full bg-foreground text-background px-6 h-11 font-semibold shadow-sm hover:opacity-90 transition">{t("cta_buy")}</a>
+            <a href="#how" className="inline-flex items-center justify-center rounded-full border border-black/10 dark:border-white/10 px-6 h-11 font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition">{t("cta_learn")}</a>
           </div>
           <div className="flex items-center gap-6 pt-2 text-sm opacity-80">
             <div className="flex items-center gap-2"><svg className="h-5 w-5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>Trusted by 10,000+ users</div>

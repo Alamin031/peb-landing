@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 const languages = [
   { code: "en", label: "English" },
@@ -11,14 +11,7 @@ const languages = [
 ];
 
 export default function Footer() {
-  const [lang, setLang] = useState("en");
-  useEffect(() => {
-    const stored = typeof window !== "undefined" ? localStorage.getItem("lang") : null;
-    if (stored) setLang(stored);
-  }, []);
-  useEffect(() => {
-    if (typeof window !== "undefined") localStorage.setItem("lang", lang);
-  }, [lang]);
+  const { lang, setLang } = require("@/context/LanguageContext");
 
   return (
     <footer className="border-t border-black/5 dark:border-white/10 mt-20">
