@@ -10,7 +10,7 @@ const basePlans = [
 ];
 
 export default function Pricing({ currency: externalCurrency }: { currency?: string }) {
-  const [currency, setCurrency] = useState<string>(externalCurrency || (typeof window !== 'undefined' ? (localStorage.getItem('currency') || 'USD') : 'USD'));
+  const [currency, setCurrency] = useState<string>(externalCurrency || 'USD');
 
   useEffect(() => { if (externalCurrency) setCurrency(externalCurrency); }, [externalCurrency]);
 
