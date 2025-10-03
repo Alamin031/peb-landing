@@ -2,10 +2,16 @@
 import { useEffect, useMemo, useState } from "react";
 
 export default function Countdown() {
-  const deadline = useMemo(() => Date.now() + 1000 * 60 * 60 * 24 * 3, []); // 3 days
-  const [time, setTime] = useState(deadline - Date.now());
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [time, setTime] = useState(0);
 
   useEffect(() => {
+    setDeadline(Date.now() + 1000 * 60 * 60 * 24 * 3);
+  }, []);
+
+  useEffect(() => {
+    if (!deadline) return;
+    setTime(deadline - Date.now());
     const id = setInterval(() => setTime(deadline - Date.now()), 1000);
     return () => clearInterval(id);
   }, [deadline]);
