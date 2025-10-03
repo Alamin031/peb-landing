@@ -10,8 +10,24 @@ const basePlans = [
 ];
 
 export default function Pricing({ currency: externalCurrency }: { currency?: string }) {
-  const [currency, setCurrency] = useState<string>(externalCurrency || "USD");
+  const [currency, setCurrency] = useState<string>(externalCurrency || (typeof window !== 'undefined' ? (localStorage.getItem('currency') || 'USD') : 'USD'));
+
   useEffect(() => { if (externalCurrency) setCurrency(externalCurrency); }, [externalCurrency]);
+
+  useEffect(() => {
+    const onChange = (e: Event) => {
+      const d = (e as CustomEvent<string>).detail;
+      if (d) setCurrency(d);
+      else setCurrency(localStorage.getItem('currency') || 'USD');
+    };
+    window.addEventListener('currency-change', onChange as EventListener);
+    window.addEventListener('storage', onChange);
+    return () => {
+      window.removeEventListener('currency-change', onChange as EventListener);
+      window.removeEventListener('storage', onChange);
+    };
+  }, []);
+
   const symbol = useMemo(() => ({ USD: "$", EUR: "€", INR: "₹" } as Record<string,string>)[currency] || "$", [currency]);
   const plans = useMemo(() => basePlans.map(p => ({...p, calc: Math.round(p.price * (rates[currency] || 1)) })), [currency]);
 
