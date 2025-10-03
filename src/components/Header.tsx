@@ -18,6 +18,7 @@ export function Header({ onCurrencyChange }: { onCurrencyChange?: (c: string) =>
   useEffect(() => {
     if (!mounted) return;
     localStorage.setItem("currency", currency);
+    window.dispatchEvent(new CustomEvent("currency-change", { detail: currency }));
     onCurrencyChange?.(currency);
   }, [currency, onCurrencyChange, mounted]);
 
